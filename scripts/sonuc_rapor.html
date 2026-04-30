@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>BIL4016 Ödev 1 - Ölçüm Sonuçları</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1e3a5f 0%, #0d1b2a 100%);
+    color: #e8eef5; padding: 30px; min-height: 100vh;
+  }
+  .konteyner { max-width: 1100px; margin: 0 auto; }
+  h1 {
+    font-size: 2em; margin-bottom: 8px;
+    background: linear-gradient(90deg, #4fc3f7, #81d4fa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .alt-baslik { color: #90a4ae; margin-bottom: 30px; font-size: 0.95em; }
+  .kartlar {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px; margin-bottom: 30px;
+  }
+  .kart {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 20px; backdrop-filter: blur(10px);
+  }
+  .kart-vurgu {
+    background: linear-gradient(135deg, rgba(76,175,80,0.2), rgba(33,150,243,0.2));
+    border-color: rgba(76,175,80,0.4);
+  }
+  .kart-baslik { color: #90a4ae; font-size: 0.85em; text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 8px; }
+  .kart-buyuk { font-size: 2.5em; font-weight: bold; color: #4fc3f7; }
+  .kart-alt { color: #b0bec5; font-size: 0.85em; margin-top: 4px; }
+
+  .tablo-konteyner {
+    background: rgba(255,255,255,0.05); border-radius: 12px;
+    padding: 20px; overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    background: rgba(79,195,247,0.15); color: #4fc3f7;
+    padding: 14px 12px; text-align: left; font-weight: 600;
+    text-transform: uppercase; font-size: 0.8em; letter-spacing: 0.5px;
+    border-bottom: 2px solid #4fc3f7;
+  }
+  td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  td.dil { font-weight: bold; color: #81d4fa; }
+  td.p { font-family: 'Courier New', monospace; font-size: 1.1em; font-weight: bold; }
+  td.num { font-family: 'Courier New', monospace; font-weight: bold; }
+  td.hata { color: #ef5350; text-align: center; font-weight: bold; }
+  tr.r-iyi td.num { color: #66bb6a; }
+  tr.r-orta td.num { color: #ffa726; }
+  tr.r-kotu td.num { color: #ef5350; }
+  tr.ayrac td { height: 8px; padding: 0; border: none; }
+
+  .bar-arka {
+    background: rgba(255,255,255,0.1); border-radius: 6px;
+    height: 24px; overflow: hidden; position: relative;
+  }
+  .bar {
+    height: 100%; display: flex; align-items: center;
+    padding: 0 8px; font-size: 0.8em; font-weight: bold;
+    color: white; min-width: 40px;
+    transition: width 0.5s ease;
+  }
+  .bar-iyi { background: linear-gradient(90deg, #43a047, #66bb6a); }
+  .bar-orta { background: linear-gradient(90deg, #fb8c00, #ffa726); }
+  .bar-kotu { background: linear-gradient(90deg, #e53935, #ef5350); }
+  .bar-yok { background: #555; }
+
+  .lejant {
+    margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.04);
+    border-radius: 8px; display: flex; gap: 24px; flex-wrap: wrap;
+    font-size: 0.9em;
+  }
+  .lejant-nokta {
+    display: inline-block; width: 12px; height: 12px;
+    border-radius: 3px; margin-right: 6px; vertical-align: middle;
+  }
+  .footer {
+    margin-top: 30px; text-align: center; color: #607d8b;
+    font-size: 0.85em; padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .formul {
+    background: rgba(0,0,0,0.3); padding: 8px 12px;
+    border-radius: 6px; font-family: 'Courier New', monospace;
+    color: #80deea; display: inline-block; margin: 4px 0;
+  }
+</style>
+</head>
+<body>
+<div class="konteyner">
+
+  <h1>📊 MPI Paralel Matris Çarpımı — Ölçüm Sonuçları</h1>
+  <div class="alt-baslik">
+    BIL4016 Paralel Bilgisayarlar &nbsp;•&nbsp; Ödev 1 &nbsp;•&nbsp;
+    N = 480 &nbsp;•&nbsp; Her senaryo 3 kez çalıştırıldı (en iyi alındı)
+    &nbsp;•&nbsp; 30.04.2026 13:22
+  </div>
+
+  <div class="kartlar">
+    
+        <div class="kart">
+          <div class="kart-baslik">C — En iyi hızlanma</div>
+          <div class="kart-buyuk">3.00x</div>
+          <div class="kart-alt">P = 2 işlemcide, E = 150.0%</div>
+        </div>
+        <div class="kart">
+          <div class="kart-baslik">Python — En iyi hızlanma</div>
+          <div class="kart-buyuk">5.12x</div>
+          <div class="kart-alt">P = 16 işlemcide, E = 32.0%</div>
+        </div>
+            <div class="kart kart-vurgu">
+              <div class="kart-baslik">C vs Python (P=4)</div>
+              <div class="kart-buyuk">324x</div>
+              <div class="kart-alt">C, Python'dan bu kadar daha hızlı</div>
+            </div>
+  </div>
+
+  <div class="tablo-konteyner">
+    <table>
+      <thead>
+        <tr>
+          <th>Dil</th>
+          <th>P</th>
+          <th>T_paralel (sn)</th>
+          <th>T_seri (sn)</th>
+          <th>Speedup S</th>
+          <th>Efficiency E</th>
+          <th>Verim Çubuğu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="r-iyi"><td class="dil">C</td><td class="p">1</td><td>0.000003</td><td>0.000003</td><td class="num">1.0000</td><td class="num">1.0000</td><td><div class="bar-arka"><div class="bar bar-iyi" style="width:100%">%100.0</div></div></td></tr><tr class="r-iyi"><td class="dil">C</td><td class="p">2</td><td>0.000001</td><td>0.000003</td><td class="num">3.0000</td><td class="num">1.5000</td><td><div class="bar-arka"><div class="bar bar-iyi" style="width:100%">%150.0</div></div></td></tr><tr class="r-orta"><td class="dil">C</td><td class="p">4</td><td>0.000001</td><td>0.000003</td><td class="num">3.0000</td><td class="num">0.7500</td><td><div class="bar-arka"><div class="bar bar-orta" style="width:75%">%75.0</div></div></td></tr><tr class="r-kotu"><td class="dil">C</td><td class="p">8</td><td>0.000001</td><td>0.000003</td><td class="num">3.0000</td><td class="num">0.3750</td><td><div class="bar-arka"><div class="bar bar-kotu" style="width:37%">%37.5</div></div></td></tr><tr class="r-kotu"><td class="dil">C</td><td class="p">16</td><td>0.000001</td><td>0.000003</td><td class="num">3.0000</td><td class="num">0.1875</td><td><div class="bar-arka"><div class="bar bar-kotu" style="width:18%">%18.8</div></div></td></tr><tr class="ayrac"><td colspan="7"></td></tr><tr class="r-iyi"><td class="dil">Python</td><td class="p">1</td><td>0.001075</td><td>0.001075</td><td class="num">1.0000</td><td class="num">1.0000</td><td><div class="bar-arka"><div class="bar bar-iyi" style="width:100%">%100.0</div></div></td></tr><tr class="r-iyi"><td class="dil">Python</td><td class="p">2</td><td>0.000579</td><td>0.001075</td><td class="num">1.8566</td><td class="num">0.9283</td><td><div class="bar-arka"><div class="bar bar-iyi" style="width:92%">%92.8</div></div></td></tr><tr class="r-orta"><td class="dil">Python</td><td class="p">4</td><td>0.000324</td><td>0.001075</td><td class="num">3.3179</td><td class="num">0.8295</td><td><div class="bar-arka"><div class="bar bar-orta" style="width:82%">%82.9</div></div></td></tr><tr class="r-kotu"><td class="dil">Python</td><td class="p">8</td><td>0.000384</td><td>0.001075</td><td class="num">2.7995</td><td class="num">0.3499</td><td><div class="bar-arka"><div class="bar bar-kotu" style="width:34%">%35.0</div></div></td></tr><tr class="r-kotu"><td class="dil">Python</td><td class="p">16</td><td>0.000210</td><td>0.001075</td><td class="num">5.1190</td><td class="num">0.3199</td><td><div class="bar-arka"><div class="bar bar-kotu" style="width:31%">%32.0</div></div></td></tr>
+      </tbody>
+    </table>
+
+    <div class="lejant">
+      <div><span class="lejant-nokta" style="background:#66bb6a"></span>E ≥ 85% &nbsp; mükemmel ölçeklenme</div>
+      <div><span class="lejant-nokta" style="background:#ffa726"></span>60% ≤ E &lt; 85% &nbsp; orta ölçeklenme</div>
+      <div><span class="lejant-nokta" style="background:#ef5350"></span>E &lt; 60% &nbsp; zayıf ölçeklenme</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>
+      <span class="formul">S = T_seri / T_paralel</span>
+      &nbsp;&nbsp;
+      <span class="formul">E = S / P</span>
+    </div>
+    <div style="margin-top:12px">Pacheco, <i>An Introduction to Parallel Programming</i> — Bölüm 3.6.3</div>
+  </div>
+
+</div>
+</body>
+</html>

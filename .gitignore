@@ -1,0 +1,18 @@
+﻿# Python sanal ortamlar
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# C derleme çıktıları
+c_kodu/matris_carpim_mpi
+c_kodu/matris_carpim_seri
+*.o
+*.out
+*.exe
+
+# Sistem dosyaları
+.DS_Store
+Thumbs.db
