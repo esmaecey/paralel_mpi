@@ -48,6 +48,16 @@ def calistir(komut):
     return None
 
 
+def matris_boyutu_oku(yol):
+    """Dosyanin ilk satirindan N degerini oku."""
+    try:
+        with open(yol, "r", encoding="utf-8") as f:
+            ilk_satir = f.readline().strip()
+        return int(ilk_satir)
+    except Exception as e:
+        raise ValueError(f"'{yol}' icin matris boyutu okunamadi: {e}") from e
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--N", type=int, default=240,
@@ -76,15 +86,40 @@ def main():
     a_txt = os.path.join(veri_yolu, "a.txt")
     b_txt = os.path.join(veri_yolu, "b.txt")
 
-    # 1) Veri yoksa uret
+    # 1) Veri dosyalari zorunlu: otomatik uretim yok
     if not (os.path.exists(a_txt) and os.path.exists(b_txt)):
-        print(f"Veri dosyalari yok, N={args.N} icin uretiliyor...")
-        subprocess.run(
-            [sys.executable, os.path.join(bu, "matris_uret.py"),
-             str(args.N), veri_yolu], check=True
+        print("HATA: Veri dosyalari bulunamadi.", file=sys.stderr)
+        print(f"Beklenen dosyalar: '{a_txt}' ve '{b_txt}'", file=sys.stderr)
+        print(
+            "Lutfen bu dosyalari manuel olarak hazirla ve tekrar dene.",
+            file=sys.stderr
         )
+        sys.exit(1)
 
-    # 2) C kodlarini derle
+    # 2) Dosya basliklarindaki N degerini dogrula
+    try:
+        N_a = matris_boyutu_oku(a_txt)
+        N_b = matris_boyutu_oku(b_txt)
+    except ValueError as e:
+        print(f"HATA: {e}", file=sys.stderr)
+        sys.exit(1)
+
+    if N_a != N_b:
+        print(f"HATA: Boyut uyusmazligi var: a.txt N={N_a}, b.txt N={N_b}", file=sys.stderr)
+        sys.exit(1)
+
+    if args.N != N_a:
+        print(
+            f"HATA: --N={args.N} ama dosyalardaki matris boyutu N={N_a}.",
+            file=sys.stderr
+        )
+        print(
+            "Lutfen --N parametresini dosyaya gore duzelt veya dogru boyutta a.txt/b.txt hazirla.",
+            file=sys.stderr
+        )
+        sys.exit(1)
+
+    # 3) C kodlarini derle
     c_bin_mpi = os.path.join(c_yolu, "matris_carpim_mpi")
     c_bin_seri = os.path.join(c_yolu, "matris_carpim_seri")
     print("\n=== C kodlari derleniyor ===")
